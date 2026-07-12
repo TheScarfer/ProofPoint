@@ -31,7 +31,7 @@ function loadUser(): AuthUser | null {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch { return null; }
 }
 
-// ── Haversine distance ───────────────────────────────────────────────────────
+
 function getDistance(coord1: { lat: number; lng: number }, coord2: { lat: number; lng: number }): number {
   const R = 6371;
   const dLat = ((coord2.lat - coord1.lat) * Math.PI) / 180;
@@ -43,9 +43,7 @@ function getDistance(coord1: { lat: number; lng: number }, coord2: { lat: number
       Math.sin(dLon / 2) ** 2;
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   return R * c;
-}
 
-// ── Scan steps for animation ─────────────────────────────────────────────────
 const SCAN_STEPS = [
   { label: "Extracting EXIF metadata…", pct: 18 },
   { label: "Analysing architecture & landmarks…", pct: 42 },
@@ -146,7 +144,7 @@ function AnalysisDemo() {
           setAiResult({ aiCoords, claimedCoords, distance, trustScore, verdict });
         } catch (err) {
           console.error(err);
-          // fallback demo result
+         
           setAiResult({
             aiCoords: { lat: 22.3193, lng: 114.1694, confidence: 0.947, country: "Hong Kong", city: "Kowloon" },
             claimedCoords: { lat: 48.8566, lng: 2.3522 },
@@ -299,7 +297,7 @@ function AnalysisDemo() {
   );
 }
 
-// ── Auth Modal ────────────────────────────────────────────────────────────────
+
 function AuthModal({ onClose, onAuth }: { onClose: () => void; onAuth: (u: AuthUser) => void }) {
   const [mode, setMode] = useState<"signin" | "signup">("signup");
   const [name, setName] = useState("");
@@ -414,7 +412,7 @@ function AuthModal({ onClose, onAuth }: { onClose: () => void; onAuth: (u: AuthU
   );
 }
 
-// ── Account Page ──────────────────────────────────────────────────────────────
+
 const FAKE_HISTORY = [
   { id: 1, thumb: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=80&h=60&fit=crop", claimed: "Berlin, Germany", detected: "Kyiv, Ukraine", confidence: 91.2, verdict: "mismatch", date: "2026-07-07" },
   { id: 2, thumb: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=80&h=60&fit=crop", claimed: "New York, USA", detected: "New York, USA", confidence: 97.8, verdict: "verified", date: "2026-07-06" },
@@ -565,7 +563,7 @@ function AccountPage({ user, onSignOut }: { user: AuthUser; onSignOut: () => voi
   );
 }
 
-// ── ChatBot ───────────────────────────────────────────────────────────────────
+
 interface ChatMsg { role: "user" | "bot"; text: string; }
 
 const BOT_RESPONSES: Record<string, string> = {
@@ -730,7 +728,7 @@ function ChatBot() {
   );
 }
 
-// ── Landing Page ──────────────────────────────────────────────────────────────
+
 function LandingPage({ user, onOpenAuth, onGoAccount }: { user: AuthUser | null; onOpenAuth: () => void; onGoAccount: () => void }) {
   return (
     <div className="min-h-screen bg-background text-foreground" style={{ fontFamily: "'DM Sans', sans-serif" }}>
@@ -858,8 +856,6 @@ function LandingPage({ user, onOpenAuth, onGoAccount }: { user: AuthUser | null;
     </div>
   );
 }
-
-// ── Root ──────────────────────────────────────────────────────────────────────
 export default function App() {
   const [user, setUser] = useState<AuthUser | null>(() => loadUser());
   const [view, setView] = useState<"landing" | "account">("landing");
